@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raw to Refined — Trade Business Identity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:  #0d0d0d;
+  --off:    #121212;
+  --mid:    #1a1a1a;
+  --panel:  #161616;
+  --line:   rgba(255,255,255,0.07);
+  --steel:  #8a9099;
+  --light:  #cdd0d4;
+  --white:  #f2f2f0;
+  --orange: #e55c1a;
+  --od:     #c04912;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Manrope',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─ NAV ─ */
+nav{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  height:66px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 56px;
+  transition:background 0.4s,border-color 0.4s;
+  border-bottom:1px solid transparent;
+}
+nav.stuck{background:rgba(13,13,13,0.96);border-bottom-color:var(--line);backdrop-filter:blur(10px)}
+.logo{font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--white);text-decoration:none}
+.logo em{font-style:normal;color:var(--orange)}
+.nav-r{display:flex;align-items:center;gap:32px}
+.nav-a{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--steel);text-decoration:none;transition:color 0.2s}
+.nav-a:hover{color:var(--white)}
+.nav-cta{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:0.14em;
+  text-transform:uppercase;font-weight:500;color:var(--black);
+  background:var(--orange);padding:10px 22px;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--od)}
+
+/* ─ HERO ─ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:0 56px 88px;
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 100% 100% at 50% 60%,black 10%,transparent 72%);
+}
+.hero-accent{
+  position:absolute;top:0;left:56px;
+  width:1px;height:45%;
+  background:linear-gradient(to bottom,transparent,var(--orange));
+  opacity:0.5;
+}
+.hero-c{position:relative;z-index:2;max-width:960px}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:36px;opacity:0;animation:up 0.6s 0.1s forwards;
+}
+.tag-line{width:24px;height:1px;background:var(--orange)}
+.tag-txt{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--orange)}
+
+.hero-h1{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(60px,10.5vw,148px);
+  font-weight:700;line-height:0.9;text-transform:uppercase;
+  letter-spacing:-0.02em;
+  opacity:0;animation:up 0.85s 0.2s forwards;
+}
+.h1-raw{
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.18);
+}
+.h1-to{
+  display:inline-block;
+  font-family:'Manrope',sans-serif;font-weight:300;
+  font-size:clamp(16px,1.8vw,28px);
+  color:var(--orange);
+  letter-spacing:0.3em;text-transform:uppercase;
+  vertical-align:middle;margin:0 20px;
+}
+.h1-refined{display:block;color:var(--white)}
+
+.hero-p{
+  margin-top:44px;max-width:520px;
+  font-size:17px;line-height:1.8;color:var(--steel);
+  opacity:0;animation:up 0.85s 0.42s forwards;
+}
+.hero-p strong{color:var(--white);font-weight:400}
+
+.hero-btns{
+  margin-top:48px;display:flex;align-items:center;gap:20px;
+  opacity:0;animation:up 0.85s 0.58s forwards;
+}
+.btn-o{
+  font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:0.16em;
+  text-transform:uppercase;font-weight:500;color:var(--black);
+  background:var(--orange);padding:15px 38px;text-decoration:none;
+  transition:background 0.2s,transform 0.2s;display:inline-block;
+}
+.btn-o:hover{background:var(--od);transform:translateY(-2px)}
+.btn-txt{
+  font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--steel);text-decoration:none;
+  display:flex;align-items:center;gap:8px;transition:color 0.2s;
+}
+.btn-txt:hover{color:var(--white)}
+.btn-txt .arr{transition:transform 0.2s}
+.btn-txt:hover .arr{transform:translateX(4px)}
+
+/* ─ MIRROR / THE TRUTH ─ */
+.section{padding:120px 56px;border-top:1px solid var(--line)}
+.inner{max-width:1060px;margin:0 auto}
+
+.s-kicker{
+  font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--orange);display:block;margin-bottom:24px;
+}
+.s-h2{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(34px,4.5vw,56px);
+  font-weight:700;text-transform:uppercase;
+  line-height:1;letter-spacing:-0.01em;
+}
+.s-h2 em{font-style:normal;color:var(--orange);display:block}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+
+.body-txt{font-size:16px;line-height:1.88;color:var(--steel);margin-bottom:24px}
+.body-txt strong{color:var(--white);font-weight:400}
+.body-txt:last-of-type{margin-bottom:0}
+
+.callout{
+  margin-top:48px;padding:28px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.callout-q{
+  font-family:'Instrument Serif',serif;font-style:italic;
+  font-size:clamp(19px,2.2vw,24px);line-height:1.5;color:var(--white);
+}
+.callout-a{
+  display:block;margin-top:14px;font-size:11px;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);
+}
+
+/* ─ INDUSTRY STATS ─ */
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--line);margin-top:80px;
+}
+.stat-box{
+  padding:44px 40px;border-right:1px solid var(--line);
+  position:relative;overflow:hidden;transition:background 0.3s;
+}
+.stat-box:last-child{border-right:none}
+.stat-box:hover{background:rgba(229,92,26,0.04)}
+.stat-n{
+  font-family:'Oswald',sans-serif;font-size:52px;font-weight:700;
+  color:var(--orange);line-height:1;margin-bottom:10px;
+}
+.stat-l{font-size:13px;line-height:1.6;color:var(--steel)}
+.stat-src{
+  display:block;margin-top:8px;font-size:10px;
+  letter-spacing:0.12em;color:rgba(255,255,255,0.18);
+}
+
+/* ─ CONTRAST ─ */
+.contrast{background:var(--off);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.contrast-inner{
+  max-width:1060px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1px 1fr;
+}
+.c-col{padding:72px 60px}
+.c-sep{background:var(--line)}
+.c-lbl{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.3em;
+  text-transform:uppercase;margin-bottom:40px;
+  display:flex;align-items:center;gap:10px;
+}
+.c-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.before .c-lbl{color:var(--steel)} .before .c-dot{background:var(--steel)}
+.after  .c-lbl{color:var(--orange)}.after  .c-dot{background:var(--orange)}
+.c-item{
+  padding:18px 0;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:16px 1fr;gap:14px;align-items:start;
+}
+.c-item:last-child{border-bottom:none}
+.c-ico{font-size:12px;line-height:1.5}
+.before .c-ico{color:rgba(255,255,255,0.2)} .after .c-ico{color:var(--orange)}
+.c-main{font-size:14px;color:var(--light);line-height:1.4}
+.c-sub{display:block;font-size:12px;color:var(--steel);margin-top:3px;line-height:1.4}
+
+/* ─ PACKAGES ─ */
+.pkg-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;margin-top:64px;
+}
+.pkg{
+  background:var(--panel);padding:52px 40px;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:background 0.3s;
+}
+.pkg:hover{background:#1d1d1d}
+.pkg.feat{background:var(--mid);border-top:2px solid var(--orange)}
+.pkg.feat:hover{background:#222}
+.pkg-badge{
+  position:absolute;top:0;right:0;
+  font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.2em;
+  background:var(--orange);color:var(--black);padding:6px 16px;
+}
+.pkg-num{
+  font-family:'Oswald',sans-serif;font-size:64px;font-weight:700;
+  color:rgba(255,255,255,0.03);line-height:1;
+  position:absolute;top:12px;right:20px;
+}
+.pkg-tier{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.3em;
+  color:var(--orange);margin-bottom:12px;
+}
+.pkg-name{
+  font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;
+  text-transform:uppercase;line-height:1;margin-bottom:8px;
+}
+.pkg-line{
+  font-size:13px;font-style:italic;color:var(--steel);
+  line-height:1.5;margin-bottom:28px;font-family:'Instrument Serif',serif;
+}
+.pkg-rule{width:28px;height:1px;background:var(--orange);margin-bottom:28px;
+  transition:width 0.3s}
+.pkg:hover .pkg-rule{width:56px}
+.pkg-what{
+  font-size:10px;letter-spacing:0.25em;text-transform:uppercase;
+  color:rgba(255,255,255,0.2);margin-bottom:14px;
+}
+.pkg-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:11px 0;border-bottom:1px solid var(--line);
+  font-size:13px;line-height:1.55;color:var(--steel);
+}
+.pkg-item:last-of-type{border-bottom:none}
+.pkg-dot{
+  width:4px;height:4px;border-radius:50%;
+  background:var(--orange);flex-shrink:0;margin-top:7px;opacity:0.7;
+}
+.pkg-cta{
+  display:block;margin-top:auto;padding:14px 0;padding-top:32px;
+  font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:0.2em;
+  text-transform:uppercase;text-align:center;text-decoration:none;
+  border:1px solid;transition:all 0.2s;
+}
+.pkg-cta.ghost{border-color:var(--line);color:var(--steel)}
+.pkg-cta.ghost:hover{border-color:var(--orange);color:var(--orange)}
+.pkg-cta.solid{border-color:var(--orange);background:var(--orange);color:var(--black)}
+.pkg-cta.solid:hover{background:var(--od);border-color:var(--od)}
+
+/* ─ PROCESS ─ */
+.steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;margin-top:72px;
+  border:1px solid var(--line);
+}
+.step{
+  padding:48px 36px;border-right:1px solid var(--line);
+  transition:background 0.3s;
+}
+.step:last-child{border-right:none}
+.step:hover{background:rgba(229,92,26,0.04)}
+.step-n{
+  font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;
+  color:var(--orange);opacity:0.25;line-height:1;margin-bottom:24px;
+  transition:opacity 0.3s;
+}
+.step:hover .step-n{opacity:0.7}
+.step-title{
+  font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--white);margin-bottom:12px;
+}
+.step-body{font-size:13px;line-height:1.75;color:var(--steel)}
+
+/* ─ OLIVER CTA ─ */
+.oliver{
+  background:var(--off);border-top:1px solid var(--line);
+  padding:120px 56px;
+}
+.oliver-inner{
+  max-width:1060px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:96px;align-items:center;
+}
+
+/* Oliver's photo block — atmospheric placeholder */
+.oliver-photo{
+  position:relative;height:520px;
+}
+.o-img{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 45% 35%, rgba(229,92,26,0.10) 0%, transparent 55%),
+    linear-gradient(160deg, #181510 0%, #0f0e0c 100%);
+  border:1px solid var(--line);
+}
+/* Camera silhouette hint */
+.o-img::after{
+  content:'';
+  position:absolute;
+  bottom:32px;right:32px;
+  width:64px;height:44px;
+  border:2px solid rgba(229,92,26,0.3);
+  border-radius:4px;
+}
+.o-img::before{
+  content:'';
+  position:absolute;
+  bottom:44px;right:52px;
+  width:24px;height:24px;
+  border:2px solid rgba(229,92,26,0.3);
+  border-radius:50%;
+}
+.o-tag-tl{
+  position:absolute;top:24px;left:24px;
+  font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.3em;
+  text-transform:uppercase;color:var(--orange);opacity:0.7;
+}
+.o-tag-br{
+  position:absolute;bottom:24px;left:24px;
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.2em;
+  text-transform:uppercase;color:rgba(255,255,255,0.3);
+}
+.o-frame{
+  position:absolute;bottom:-16px;right:-16px;
+  width:120px;height:120px;
+  border:1px solid rgba(229,92,26,0.15);
+  pointer-events:none;
+}
+
+.oliver-content{}
+.o-kicker{
+  font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--orange);display:block;margin-bottom:24px;
+}
+.o-name{
+  font-family:'Oswald',sans-serif;font-size:clamp(40px,5vw,64px);
+  font-weight:700;text-transform:uppercase;line-height:0.95;
+  margin-bottom:28px;
+}
+.o-name span{display:block;font-size:clamp(18px,2vw,26px);color:var(--steel);font-weight:400}
+.o-body{
+  font-size:16px;line-height:1.88;color:var(--steel);margin-bottom:24px;
+}
+.o-body strong{color:var(--white);font-weight:400}
+
+/* Credential pills */
+.o-creds{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin:36px 0 44px;
+}
+.o-cred{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.18em;
+  text-transform:uppercase;
+  border:1px solid var(--line);
+  color:var(--steel);padding:8px 16px;
+  transition:border-color 0.2s,color 0.2s;
+}
+.o-cred:hover{border-color:var(--orange);color:var(--orange)}
+
+.o-btns{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.o-btn-primary{
+  font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:0.16em;
+  text-transform:uppercase;font-weight:500;color:var(--black);
+  background:var(--orange);padding:16px 36px;
+  text-decoration:none;transition:background 0.2s,transform 0.2s;display:inline-block;
+}
+.o-btn-primary:hover{background:var(--od);transform:translateY(-2px)}
+.o-btn-ghost{
+  font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--steel);text-decoration:none;
+  border-bottom:1px solid var(--line);padding-bottom:2px;
+  transition:color 0.2s,border-color 0.2s;
+}
+.o-btn-ghost:hover{color:var(--white);border-color:rgba(255,255,255,0.3)}
+
+/* ─ TESTIMONIALS ─ */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:64px}
+.t-card{
+  background:var(--panel);padding:44px 36px;
+  position:relative;overflow:hidden;transition:background 0.3s;
+}
+.t-card:hover{background:#1a1a1a}
+.t-q{
+  position:absolute;top:12px;right:24px;
+  font-family:'Instrument Serif',serif;font-size:80px;
+  color:rgba(229,92,26,0.07);line-height:1;
+}
+.t-text{
+  font-family:'Instrument Serif',serif;font-style:italic;
+  font-size:16px;line-height:1.7;color:var(--light);
+  margin-bottom:32px;position:relative;z-index:1;
+}
+.t-name{
+  font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--white);margin-bottom:3px;
+}
+.t-co{font-size:13px;color:var(--orange);margin-bottom:2px}
+.t-trade{
+  font-family:'Oswald',sans-serif;font-size:11px;
+  letter-spacing:0.16em;text-transform:uppercase;color:var(--steel);
+}
+
+/* ─ FINAL CTA ─ */
+.final-cta{
+  min-height:60vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:120px 56px;
+  position:relative;overflow:hidden;
+  border-top:1px solid var(--line);
+}
+.fcta-glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 50% 70% at 50% 50%, rgba(229,92,26,0.06) 0%, transparent 70%);
+}
+.fcta-bg-txt{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Oswald',sans-serif;font-size:clamp(80px,14vw,180px);
+  font-weight:700;text-transform:uppercase;letter-spacing:-0.02em;
+  color:rgba(255,255,255,0.02);white-space:nowrap;pointer-events:none;
+}
+.fcta-c{position:relative;z-index:2}
+.fcta-kicker{
+  font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--orange);display:block;margin-bottom:24px;
+}
+.fcta-h2{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(44px,7.5vw,100px);
+  font-weight:700;text-transform:uppercase;
+  line-height:0.92;letter-spacing:-0.02em;margin-bottom:36px;
+}
+.fcta-h2 em{font-style:normal;color:var(--orange);display:block}
+.fcta-body{
+  font-size:17px;color:var(--steel);
+  max-width:440px;margin:0 auto 52px;line-height:1.8;
+}
+.fcta-body strong{color:var(--white);font-weight:400}
+.fcta-btns{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap}
+.fcta-primary{
+  font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:0.18em;
+  text-transform:uppercase;font-weight:500;color:var(--black);
+  background:var(--orange);padding:18px 52px;
+  text-decoration:none;transition:background 0.2s,transform 0.2s;display:inline-block;
+}
+.fcta-primary:hover{background:var(--od);transform:translateY(-2px)}
+.fcta-email{
+  font-size:13px;color:var(--steel);text-decoration:none;
+  border-bottom:1px solid var(--line);padding-bottom:2px;
+  transition:color 0.2s,border-color 0.2s;
+}
+.fcta-email:hover{color:var(--white);border-color:rgba(255,255,255,0.3)}
+
+/* ─ FOOTER ─ */
+footer{
+  background:var(--off);border-top:1px solid var(--line);
+  padding:44px 56px;display:flex;
+  align-items:center;justify-content:space-between;gap:24px;
+}
+.f-logo{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--white);text-decoration:none}
+.f-logo em{font-style:normal;color:var(--orange)}
+.f-copy{font-size:11px;color:rgba(255,255,255,0.2);letter-spacing:0.06em}
+.f-links{display:flex;gap:24px}
+.f-links a{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--steel);text-decoration:none;transition:color 0.2s}
+.f-links a:hover{color:var(--orange)}
+
+/* ─ REVEAL ─ */
+.r{opacity:0;transform:translateY(22px);transition:opacity 0.8s ease,transform 0.8s ease}
+.r.show{opacity:1;transform:translateY(0)}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}
+
+/* ─ KEYFRAMES ─ */
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─ MOBILE ─ */
+@media(max-width:900px){
+  nav{padding:0 24px}.nav-a{display:none}
+  .hero{padding:0 24px 72px}
+  .section,.oliver,.final-cta{padding:88px 24px}
+  .two-col,.contrast-inner,.oliver-inner{grid-template-columns:1fr;gap:48px}
+  .c-sep{display:none}
+  .c-col{padding:48px 24px}
+  .contrast-inner{display:block}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-bottom:1px solid var(--line)}
+  .pkg-grid,.t-grid,.three-col{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .stat-box:nth-child(2){border-right:none}
+  .stat-box:nth-child(3){border-top:1px solid var(--line);grid-column:1/-1}
+  .oliver-photo{height:280px}
+  footer{flex-direction:column;text-align:center;padding:36px 24px}
+  .f-links{flex-wrap:wrap;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">Raw<em>To</em>Refined</a>
+  <div class="nav-r">
+    <a href="#packages" class="nav-a">Packages</a>
+    <a href="#oliver" class="nav-a">Meet Oliver</a>
+    <a href="#oliver" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-c">
+    <div class="hero-tag">
+      <div class="tag-line"></div>
+      <div class="tag-txt">Trade Business Identity &amp; Photography</div>
+    </div>
+    <h1 class="hero-h1">
+      <span class="h1-raw">Raw.</span>
+      <span class="h1-to">to</span>
+      <span class="h1-refined">Refined.</span>
+    </h1>
+    <p class="hero-p">
+      Your work is good. Your business is real.
+      <strong>The market just can't see it yet.</strong>
+      We fix the gap between what you deliver and how you're perceived.
+    </p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn-o">See Packages</a>
+      <a href="#why" class="btn-txt">Why it matters <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- THE MIRROR -->
+<section class="section" id="why">
+  <div class="inner">
+    <div class="two-col">
+      <div>
+        <span class="s-kicker r">The Uncomfortable Truth</span>
+        <h2 class="s-h2 r">You'd never hire<br><em>an unprofessional tradie.</em></h2>
+      </div>
+      <div>
+        <p class="body-txt r">Think about it. You get two quotes. One turns up clean, hands over a professional document, their team looks sharp. The other sends a blurry photo on a text message and a handwritten note. <strong>Same price. Same skills. You pick the first one every time.</strong></p>
+        <p class="body-txt r">Your clients are doing exactly the same thing — and right now, your business might be the second quote. Not because your work is inferior. Because your <strong>identity doesn't reflect your quality.</strong></p>
+        <p class="body-txt r">Perception is the product. How you look before anyone's met you determines whether they bother meeting you at all.</p>
+        <div class="callout r">
+          <p class="callout-q">"We went with another company. They just looked more established."</p>
+          <span class="callout-a">— The feedback every good tradie has heard at least once</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Industry stats — real industry figures, not ours -->
+    <div class="stats-row r">
+      <div class="stat-box">
+        <div class="stat-n">94%</div>
+        <div class="stat-l">of buyers say a professional first impression influences their decision to proceed<span class="stat-src">BrightLocal Business Trust Report</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">0.05s</div>
+        <div class="stat-l">Time it takes someone to form an opinion of your business online<span class="stat-src">Google UX Research</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">3×</div>
+        <div class="stat-l">More likely to be shortlisted for commercial work when you have a professional capability statement<span class="stat-src">Industry Procurement Data</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRAST GRID -->
+<div class="contrast">
+  <div class="contrast-inner">
+    <div class="c-col before r">
+      <div class="c-lbl"><div class="c-dot"></div>Where You Are</div>
+      <div class="c-item"><div class="c-ico">—</div><div><span class="c-main">Phone photos from site</span><span class="c-sub">Inconsistent, unprofessional, forgettable</span></div></div>
+      <div class="c-item"><div class="c-ico">—</div><div><span class="c-main">No team bios or headshots</span><span class="c-sub">Clients don't know who they're trusting</span></div></div>
+      <div class="c-item"><div class="c-ico">—</div><div><span class="c-main">No capability statement</span><span class="c-sub">Nothing to hand over at a tender or meeting</span></div></div>
+      <div class="c-item"><div class="c-ico">—</div><div><span class="c-main">No defined brand or voice</span><span class="c-sub">You look like every other tradie out there</span></div></div>
+      <div class="c-item"><div class="c-ico">—</div><div><span class="c-main">Competing on price alone</span><span class="c-sub">Racing to the bottom every single tender</span></div></div>
+    </div>
+    <div class="c-sep"></div>
+    <div class="c-col after r d2">
+      <div class="c-lbl"><div class="c-dot"></div>Where You're Going</div>
+      <div class="c-item"><div class="c-ico">+</div><div><span class="c-main">Portfolio-quality project photography</span><span class="c-sub">Every image earns trust before a word is spoken</span></div></div>
+      <div class="c-item"><div class="c-ico">+</div><div><span class="c-main">Professional headshots &amp; real staff bios</span><span class="c-sub">Clients meet your team before they call you</span></div></div>
+      <div class="c-item"><div class="c-ico">+</div><div><span class="c-main">Polished capability statement</span><span class="c-sub">Something you're proud to hand over</span></div></div>
+      <div class="c-item"><div class="c-ico">+</div><div><span class="c-main">A brand that reflects your standards</span><span class="c-sub">Consistent identity across every touchpoint</span></div></div>
+      <div class="c-item"><div class="c-ico">+</div><div><span class="c-main">Competing on value, not just price</span><span class="c-sub">Clients pay more for businesses they trust</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<section class="section" id="packages">
+  <div class="inner">
+    <div class="two-col" style="align-items:end;margin-bottom:0">
+      <div>
+        <span class="s-kicker r">What's Involved</span>
+        <h2 class="s-h2 r">Three packages.<br><em>One outcome.</em></h2>
+      </div>
+      <p class="body-txt r" style="padding-top:8px">Every package is a complete identity engagement — strategy, shoot, writing, and delivery. All-in. No hidden extras.</p>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg r">
+        <div class="pkg-num" aria-hidden="true">01</div>
+        <div class="pkg-tier">Foundation</div>
+        <h3 class="pkg-name">The Impression</h3>
+        <p class="pkg-line">For businesses ready to show up better for the first time.</p>
+        <div class="pkg-rule"></div>
+        <div class="pkg-what">Includes</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Half-day shoot — team &amp; active work site</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Headshots for up to 5 team members</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Written staff bios — professional &amp; human</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>30 edited images, print &amp; digital ready</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Brand tone guide — the voice behind your business</div>
+        <a href="#oliver" class="pkg-cta ghost">Enquire with Oliver</a>
+      </div>
+      <div class="pkg feat r d1">
+        <div class="pkg-badge">Most Chosen</div>
+        <div class="pkg-num" aria-hidden="true">02</div>
+        <div class="pkg-tier">Full Identity</div>
+        <h3 class="pkg-name">The Authority</h3>
+        <p class="pkg-line">A complete overhaul. The one most businesses need.</p>
+        <div class="pkg-rule"></div>
+        <div class="pkg-what">Includes</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Full-day shoot — team, work, culture &amp; environment</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Full team headshots &amp; group shots up to 15</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Staff bios + leadership narrative</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>One-page capability statement — designed &amp; print-ready</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>75 edited images + social-formatted versions</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Brand tone &amp; cultural communications framework</div>
+        <a href="#oliver" class="pkg-cta solid">Enquire with Oliver</a>
+      </div>
+      <div class="pkg r d2">
+        <div class="pkg-num" aria-hidden="true">03</div>
+        <div class="pkg-tier">Market Leader</div>
+        <h3 class="pkg-name">The Standard</h3>
+        <p class="pkg-line">For businesses ready to dominate and win bigger work.</p>
+        <div class="pkg-rule"></div>
+        <div class="pkg-what">Includes</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Two-day shoot — site, office, team &amp; client environments</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Unlimited team photography, all staff</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Full bio suite including director profiles</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Multi-page capability statement — full business story</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>150+ images across all formats</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>Brand &amp; cultural communications playbook</div>
+        <div class="pkg-item"><div class="pkg-dot"></div>30-day revision &amp; update support</div>
+        <a href="#oliver" class="pkg-cta ghost">Enquire with Oliver</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section">
+  <div class="inner">
+    <div class="two-col" style="align-items:end;margin-bottom:0">
+      <div>
+        <span class="s-kicker r">How It Works</span>
+        <h2 class="s-h2 r">Simple.<br><em>No fuss.</em></h2>
+      </div>
+      <p class="body-txt r" style="padding-top:8px">Time off tools costs money. The whole process is built to be efficient, on your schedule, with minimal disruption to your day.</p>
+    </div>
+    <div class="steps r">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-title">Discovery Call</div>
+        <p class="step-body">30 minutes with Oliver. Understand your business, where you're going, and what winning looks like for you.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-title">Shoot Day</div>
+        <p class="step-body">We come to you. Tight, prepared, zero fuss. Team, site, and culture — captured with genuine intent.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-title">Write &amp; Edit</div>
+        <p class="step-body">Bios, capability statements and brand docs move alongside image post-production. Everything lands together.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <div class="step-title">Delivered</div>
+        <p class="step-body">48 hours. Every format you need. Plug it in and watch how the conversations change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OLIVER -->
+<section class="oliver" id="oliver">
+  <div class="oliver-inner">
+    <div class="oliver-photo r">
+      <div class="o-img">
+        <div class="o-tag-tl">Oliver — Photographer</div>
+        <div class="o-tag-br">Trade background. Camera in hand.</div>
+      </div>
+      <div class="o-frame"></div>
+    </div>
+    <div class="oliver-content">
+      <span class="o-kicker r">Who You're Working With</span>
+      <h2 class="o-name r">Meet Oliver.<br><span>Tradesman. Photographer.</span></h2>
+      <p class="o-body r">Oliver didn't come from a studio. <strong>He came from the tools.</strong> He's spent years in the trade industry — he knows the culture, the work ethic, and exactly what a professional trade business needs to look like to win the work it deserves.</p>
+      <p class="o-body r">That background is everything. Oliver doesn't just point a camera at your team — he understands what you do, respects how you do it, and knows how to translate that into imagery and documents that make clients take you seriously before you've said a word.</p>
+      <div class="o-creds r">
+        <div class="o-cred">Trade Background</div>
+        <div class="o-cred">Brisbane Based</div>
+        <div class="o-cred">On-Site Shoots</div>
+        <div class="o-cred">All Trades Welcome</div>
+      </div>
+      <div class="o-btns r">
+        <a href="mailto:oliver@rawtorefinedbrand.com.au" class="o-btn-primary">Book a Call with Oliver</a>
+        <a href="mailto:oliver@rawtorefinedbrand.com.au" class="o-btn-ghost">Send a message instead</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="inner">
+    <div class="two-col" style="align-items:end;margin-bottom:0">
+      <div>
+        <span class="s-kicker r">What Changes</span>
+        <h2 class="s-h2 r">After<br><em>the work is done.</em></h2>
+      </div>
+      <p class="body-txt r" style="padding-top:8px">From trade businesses who made the decision to take their identity seriously.</p>
+    </div>
+    <div class="t-grid">
+      <div class="t-card r">
+        <div class="t-q">"</div>
+        <p class="t-text">"We'd been sending the same capability statement for three years. Two weeks after the new one went out, two clients mentioned it unprompted. That had never happened before."</p>
+        <div class="t-name">Dave Mercier</div>
+        <div class="t-co">Mercier Electrical Group</div>
+        <div class="t-trade">Electrical — Brisbane</div>
+      </div>
+      <div class="t-card r d1">
+        <div class="t-q">"</div>
+        <p class="t-text">"I used to be embarrassed handing over our company profile. Now it's one of the first things I do. The photos show what we actually are — a serious outfit that knows what it's doing."</p>
+        <div class="t-name">Sarah Nguyen</div>
+        <div class="t-co">Nguyen Civil &amp; Earthworks</div>
+        <div class="t-trade">Civil — SE Queensland</div>
+      </div>
+      <div class="t-card r d2">
+        <div class="t-q">"</div>
+        <p class="t-text">"The bio they wrote sounds exactly like me — not corporate rubbish. It says why I started this business and what we stand for. Every new client mentions it. It does the work before I arrive."</p>
+        <div class="t-name">Tom Gallagher</div>
+        <div class="t-co">Gallagher Mechanical Services</div>
+        <div class="t-trade">Mechanical &amp; HVAC — Brisbane North</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="fcta-glow"></div>
+  <div class="fcta-bg-txt" aria-hidden="true">IDENTITY</div>
+  <div class="fcta-c">
+    <span class="fcta-kicker r">You've built something real</span>
+    <h2 class="fcta-h2 r">It's time the<br><em>market knew it.</em></h2>
+    <p class="fcta-body r"><strong>One shoot day.</strong> A brand your team is proud to hand over. Book a free 30-minute call with Oliver and we'll work out what fits.</p>
+    <div class="fcta-btns r">
+      <a href="mailto:oliver@rawtorefinedbrand.com.au" class="fcta-primary">Book a Call with Oliver</a>
+      <a href="mailto:oliver@rawtorefinedbrand.com.au" class="fcta-email">oliver@rawtorefinedbrand.com.au</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="f-logo">Raw<em>To</em>Refined</a>
+  <div class="f-copy">© 2026 Raw to Refined. Brisbane, QLD.</div>
+  <div class="f-links">
+    <a href="#packages">Packages</a>
+    <a href="#oliver">Meet Oliver</a>
+    <a href="mailto:oliver@rawtorefinedbrand.com.au">Contact</a>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('stuck', window.scrollY > 50);
+}, { passive: true });
+
+const els = document.querySelectorAll('.r');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
